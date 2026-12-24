@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>NIRMOL AI TEAM | JARVIS</title>
+<style>
+:root{--bg:#050b14;--panel:#0b1828;--line:#17466a;--blue:#38c8ff;--cyan:#8ceaff;--orange:#ff8b3d;--text:#e9f7ff;--muted:#8ca9bb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#123451 0,#07111f 42%,#03070d 100%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:22px 16px 16px;text-align:center;border-bottom:1px solid #17466a;background:#06101ddd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--cyan)}h1{font-size:clamp(25px,7vw,40px);letter-spacing:2px;margin:8px 0 4px;text-shadow:0 0 18px #2bbcff88}h1 span{color:var(--orange)}.sub{font-size:11px;color:var(--muted);letter-spacing:2px}
+main{max-width:900px;margin:auto;padding:18px 14px 40px}.status{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:#081827;border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:12px}.live{color:#70f6b0}.dot{display:inline-block;width:7px;height:7px;background:#70f6b0;border-radius:50%;box-shadow:0 0 10px #70f6b0;margin-right:7px}
+.core{width:132px;height:132px;border:1px solid #3acbff88;border-radius:50%;margin:22px auto;display:grid;place-items:center;position:relative;box-shadow:0 0 22px #21baff33,inset 0 0 25px #21baff22}.core:before,.core:after{content:"";position:absolute;border:1px dashed #39caff88;border-radius:50%;inset:9px;animation:spin 18s linear infinite}.core:after{inset:21px;border-style:solid;border-color:#ff914c88;animation-direction:reverse;animation-duration:12s}.core b{font-size:23px;color:var(--cyan);text-shadow:0 0 14px var(--blue);z-index:1}@keyframes spin{to{transform:rotate(360deg)}}
+.section-title{font-size:13px;letter-spacing:2px;color:var(--cyan);margin:24px 2px 12px}.agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.agent{background:linear-gradient(145deg,#10263a,#081421);border:1px solid #1b5274;border-radius:13px;padding:15px 12px;text-align:left;color:var(--text);min-height:126px;cursor:pointer;transition:.2s}.agent:active{transform:scale(.98)}.agent:hover,.agent.selected{border-color:var(--blue);box-shadow:0 0 16px #28bfff33}.symbol{font-size:25px;color:var(--orange)}.agent h3{font-size:14px;margin:9px 0 5px}.agent p{font-size:11px;color:var(--muted);line-height:1.45;margin:0}.tag{font-size:9px;color:var(--cyan);letter-spacing:1px;margin-top:10px;display:inline-block}
+.workspace{margin-top:20px;border:1px solid #1b5274;border-radius:14px;background:#081522;padding:15px}.workspace h2{font-size:17px;margin:0 0 5px}.workspace .hint{font-size:11px;color:var(--muted);margin-bottom:13px}.chatlog{min-height:100px;max-height:220px;overflow:auto;border:1px solid #173d58;background:#050e18;border-radius:10px;padding:10px;font-size:12px;line-height:1.55}.msg{margin:0 0 9px}.msg strong{color:var(--cyan)}.inputrow{display:flex;gap:8px;margin-top:10px}.inputrow input{min-width:0;flex:1;background:#050e18;border:1px solid #245675;border-radius:9px;color:white;padding:12px;font-size:13px}.inputrow button,.secondary{border:0;border-radius:9px;background:linear-gradient(90deg,#087eae,#13b9d7);color:#00101a;font-weight:bold;padding:0 15px;cursor:pointer}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.secondary{padding:9px 12px;font-size:11px;background:#102c40;color:var(--cyan);border:1px solid #236184}
+footer{text-align:center;color:#607f92;font-size:10px;padding:22px 8px;line-height:1.6}
+@media(min-width:650px){.agents{grid-template-columns:repeat(3,minmax(0,1fr))}.agent{min-height:145px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">PERSONAL ARTIFICIAL INTELLIGENCE SYSTEM</div><h1>NIRMOL <span>AI TEAM</span></h1><div class="sub">JARVIS EDITION • MULTI-AGENT CONTROL</div></header>
+<main>
+ <div class="status"><span><i class="dot"></i>SYSTEM ONLINE</span><span id="clock">LOCAL TIME</span></div>
+ <div class="core"><b>J.A.R.V.I.S</b></div>
+ <div class="section-title">◈ SELECT YOUR AI AGENT / AGENT বাছনি কৰক</div>
+ <section class="agents" id="agents">
+  <button class="agent selected" data-name="Research Agent" data-desc="Research topics, collect useful facts and organize findings."><div class="symbol">⌕</div><h3>01 · Research Agent</h3><p>Research • তথ্য বিচৰা • जानकारी</p><span class="tag">KNOWLEDGE UNIT</span></button>
+  <button class="agent" data-name="Script Agent" data-desc="Create video scripts, hooks, captions and story outlines."><div class="symbol">✎</div><h3>02 · Script Agent</h3><p>Scripts • কাহিনী • लेखन</p><span class="tag">CONTENT UNIT</span></button>
+  <button class="agent" data-name="Voice Agent" data-desc="Prepare narration text and voice direction. Audio generation needs a connected voice service."><div class="symbol">◖))</div><h3>03 · Voice Agent</h3><p>Voice • কণ্ঠ • आवाज़</p><span class="tag">AUDIO UNIT</span></button>
+  <button class="agent" data-name="Visual Agent" data-desc="Write image and video generation prompts and visual concepts."><div class="symbol">▧</div><h3>04 · Visual Agent</h3><p>Images • দৃশ্য • Visuals</p><span class="tag">CREATIVE UNIT</span></button>
+  <button class="agent" data-name="DM Agent" data-desc="Draft polite replies, FAQs and social message templates."><div class="symbol">▤</div><h3>05 · DM Agent</h3><p>Messages • বাৰ্তা • Replies</p><span class="tag">COMMUNICATION UNIT</span></button>
+  <button class="agent" data-name="Editor Agent" data-desc="Plan edits, shot lists, subtitles and short-video timelines."><div class="symbol">▣</div><h3>06 · Editor Agent</h3><p>Video • সম্পাদনা • Editing</p><span class="tag">PRODUCTION UNIT</span></button>
+ </section>
+ <section class="workspace">
+  <h2 id="agentTitle">Research Agent</h2><div class="hint" id="agentDesc">Research topics, collect useful facts and organize findings.</div>
+  <div class="chatlog" id="chatlog" aria-live="polite"><p class="msg"><strong>JARVIS:</strong> System ready. Agent select karke apna task likho. / আপোনাৰ কাম লিখক।</p></div>
+  <div class="inputrow"><input id="task" type="text" placeholder="Apna task likho / আপোনাৰ কাম লিখক..." maxlength="500"><button id="send">SEND</button></div>
+  <div class="tools"><button class="secondary" id="clear">CLEAR CHAT</button><button class="secondary" id="copy">COPY TASK</button></div>
+ </section>
+ <footer>DEMO INTERFACE • AI/API CONNECTION NOT YET CONFIGURED<br>Built as the first UI prototype for NIRMOL AI TEAM.</footer>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('.agent')];let selected=buttons[0];
+const title=document.getElementById('agentTitle'),desc=document.getElementById('agentDesc'),log=document.getElementById('chatlog'),input=document.getElementById('task');
+buttons.forEach(b=>b.addEventListener('click',()=>{selected.classList.remove('selected');selected=b;b.classList.add('selected');title.textContent=b.dataset.name;desc.textContent=b.dataset.desc;add('JARVIS','Selected '+b.dataset.name+'. Apna task type karo.');}));
+function add(who,text){const p=document.createElement('p');p.className='msg';const strong=document.createElement('strong');strong.textContent=who+': ';p.append(strong,document.createTextNode(text));log.appendChild(p);log.scrollTop=log.scrollHeight;}
+document.getElementById('send').addEventListener('click',()=>{const task=input.value.trim();if(!task)return;add('YOU',task);add('JARVIS',selected.dataset.name+' ne task receive kar liya. Yeh abhi demo mode hai; real AI answer ke liye secure backend/API connection agle step mein add hoga.');input.value='';});
+input.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('send').click();});
+document.getElementById('clear').addEventListener('click',()=>{log.replaceChildren();add('JARVIS','Chat cleared. Naya task bhejo.');});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(input.value||'');add('JARVIS','Task text copied (if clipboard permission is available).');}catch(e){add('JARVIS','Clipboard permission unavailable. Text select karke copy karo.');}});
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString();}tick();setInterval(tick,1000);
+</script>
+</body></html>
